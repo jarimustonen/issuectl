@@ -228,19 +228,20 @@ would pick.
 This is a Rust CLI, not a service. Releasing is the Shipshape engine
 (`/shipshape-release`, `shipshape release plan|cut`) reading the approved
 [OSS-RELEASE.md](OSS-RELEASE.md) contract. Preconditions: `[Unreleased]` in
-`CHANGELOG.md` is complete, `main` is clean, pushed, and green. Before a minor
-or major bump, update and commit the internal `issuectl-core` requirement in
-`crates/issuectl/Cargo.toml`; Shipshape rewrites exact pins but not this caret
-requirement, and a stale one makes `cargo publish` of `issuectl` select the old
-core. Then:
+`CHANGELOG.md` is complete, `main` is clean, pushed, and green. The internal
+`issuectl-core` requirement in `crates/issuectl/Cargo.toml` is an exact pin
+(`version = "=X.Y.Z"`), which the cut's bump rewrites to the new version, so
+no bump needs a manual edit first. Keep it exact: Shipshape does not rewrite a
+caret requirement, and a stale one makes `cargo publish` of `issuectl` select
+the old core. Then:
 
 ```sh
 shipshape release plan --bump patch|minor|major   # inspect the sealed plan
 shipshape release cut --plan <id>
 ```
 
-The cut owns the workspace version bump, `Cargo.lock` refresh, CHANGELOG
-finalization, the `scripts/release-bump-hook.sh` refresh of the dogfooded
+The cut owns the workspace version bump and the `issuectl-core` pin, the
+`Cargo.lock` refresh, CHANGELOG finalization, the `scripts/release-bump-hook.sh` refresh of the dogfooded
 skill copies, the release commit, the crates.io publishes (`issuectl-core`
 before `issuectl`), the tag, and the fast-forward of remote `main` to the
 release commit. The tag fires cargo-dist

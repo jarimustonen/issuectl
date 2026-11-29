@@ -182,14 +182,12 @@ clean checkout while refusing on drift.
    clean and at `origin/main`, that `CHANGELOG.md` `## [Unreleased]` holds
    the items for this release, and that the crates.io credential from
    "One-time setup" is present in this shell.
-   > **Caret boundary — do this BEFORE step 2.** When the bump crosses a
-   > caret boundary (e.g. `0.6.x → 0.7.0`, or any major bump), edit the
-   > internal `issuectl-core = { path = "../issuectl-core", version =
-   > "X.Y.Z" }` requirement in `crates/issuectl/Cargo.toml` to the new
-   > version and commit it — Shipshape rewrites exact (`=`) intra-workspace
-   > pins but does not rewrite this caret requirement, and if it's stale
-   > `cargo publish` of `issuectl` selects the old `issuectl-core`. Patch
-   > bumps within the same minor don't need this.
+   > The internal `issuectl-core = { path = "../issuectl-core", version =
+   > "=X.Y.Z" }` requirement in `crates/issuectl/Cargo.toml` is an exact pin,
+   > and the cut's bump rewrites it to the new version, so no bump needs a
+   > manual edit first. Keep it exact: Shipshape does not rewrite a caret
+   > requirement, and a stale one makes `cargo publish` of `issuectl` select
+   > the old `issuectl-core`.
 2. **Seal the plan** (inspect what will happen; this persists the sealed plan
    but does not edit the project checkout):
    ```sh
