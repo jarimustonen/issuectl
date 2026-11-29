@@ -1,5 +1,4 @@
 ---
-title: 'pi.dev skill lifecycle: doctor drift-detection + prune for global ~/.pi mirrors'
 type: feature
 priority: normal
 status: done
@@ -8,6 +7,8 @@ created: 2026-08-11
 updated: 2026-08-12
 closed: 2026-08-12
 ---
+
+# pi.dev skill lifecycle: doctor drift-detection + prune for global ~/.pi mirrors
 
 ## Context
 
