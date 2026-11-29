@@ -1562,6 +1562,53 @@ mod tests {
     }
 
     #[test]
+    fn does_not_flag_refs_to_archived_issues() {
+        let tmp = fresh_repo();
+        let archived = tmp.path().join("issues/archive/2026/05/long-gone-heron");
+        fs::create_dir_all(&archived).unwrap();
+        fs::write(
+            archived.join("item.md"),
+            "---\ntype: epic\nstatus: closed\npriority: normal\nclosed: 2026-05-01\n---\n# Old\n",
+        )
+        .unwrap();
+        put_flat(
+            &tmp,
+            "quiet-brave-otter",
+            "---\ntype: bug\nstatus: open\npriority: normal\nepic: long-gone-heron\nrelated: ['@long-gone-heron']\nblocked_by: ['@long-gone-heron']\n---\n# T\n",
+        );
+        let r = scan(tmp.path()).unwrap();
+        assert!(r.broken_refs.is_empty(), "got {:?}", r.broken_refs);
+        assert!(
+            r.orphan_epic_refs.is_empty(),
+            "got {:?}",
+            r.orphan_epic_refs
+        );
+    }
+
+    #[test]
+    fn flags_ref_to_archive_dir_without_item_md() {
+        let tmp = fresh_repo();
+        fs::create_dir_all(
+            tmp.path()
+                .join("issues/archive/2026/05/long-gone-heron/attachments"),
+        )
+        .unwrap();
+        put_flat(
+            &tmp,
+            "quiet-brave-otter",
+            "---\ntype: bug\nstatus: open\npriority: normal\nrelated: ['@long-gone-heron']\n---\n# T\n",
+        );
+        let r = scan(tmp.path()).unwrap();
+        assert!(
+            r.broken_refs
+                .iter()
+                .any(|(_, k, t)| k == "related" && t == "long-gone-heron"),
+            "got {:?}",
+            r.broken_refs
+        );
+    }
+
+    #[test]
     fn flags_broken_blocked_by_ref() {
         let tmp = fresh_repo();
         put_flat(

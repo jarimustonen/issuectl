@@ -80,6 +80,10 @@ struct ScanResult {
     symlinked_dirs: Vec<String>,
     /// Orphan `.issuectl-tmp-*` files anywhere in the issues tree.
     tempfiles: Vec<PathBuf>,
+    /// Slugs present under `issues/archive/YYYY/MM/`. The checks do not
+    /// validate archived issues, but a reference to one is a valid
+    /// reference, as it is for `show` and `list`.
+    archived_slugs: BTreeSet<String>,
 }
 
 /// Decide whether an issue directory is in the legacy numbered layout
@@ -134,6 +138,7 @@ fn scan_issues(repo_root: &Path) -> Result<ScanResult> {
             issues,
             symlinked_dirs,
             tempfiles,
+            archived_slugs: BTreeSet::new(),
         });
     }
     collect_issue_dir(
@@ -164,10 +169,19 @@ fn scan_issues(repo_root: &Path) -> Result<ScanResult> {
         &mut symlinked_dirs,
         &mut tempfiles,
     )?;
+    // An archive directory left without `item.md` (for example one kept
+    // by an untracked file after the issue was removed) is not an issue;
+    // `show` reports it not-found, so it is no reference target either.
+    let archived_slugs = crate::repo::archive_index(repo_root)
+        .into_iter()
+        .filter(|(_, dirs)| dirs.iter().any(|d| d.join("item.md").is_file()))
+        .map(|(slug, _)| slug)
+        .collect();
     Ok(ScanResult {
         issues,
         symlinked_dirs,
         tempfiles,
+        archived_slugs,
     })
 }
 

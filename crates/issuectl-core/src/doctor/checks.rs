@@ -224,7 +224,7 @@ pub(crate) fn populate_slug_and_legacy(
 /// Orphan epic-reference detection. Uses the cached parser output for
 /// each issue rather than re-reading every `item.md`.
 pub(crate) fn populate_orphan_epic_refs(scan: &ScanResult, report: &mut DoctorFindings) {
-    let mut existing_slugs: BTreeSet<String> = BTreeSet::new();
+    let mut existing_slugs: BTreeSet<String> = scan.archived_slugs.clone();
     for s in &scan.issues {
         existing_slugs.insert(s.dir_name.clone());
         if let Some((_, rest)) = parser::parse_legacy_dir(&s.dir_name) {
@@ -513,6 +513,13 @@ pub(crate) fn populate_extended_validation(
 
     let today = clock.today();
     let existing_slugs: BTreeSet<String> = by_slug.keys().cloned().collect();
+    // A reference may point at an archived issue; the dependency graph
+    // below still covers only the active issues.
+    let ref_targets: BTreeSet<&str> = existing_slugs
+        .iter()
+        .chain(scan.archived_slugs.iter())
+        .map(String::as_str)
+        .collect();
     let mut graph: BTreeMap<String, Vec<String>> = BTreeMap::new();
 
     for (slug, hits) in &by_slug {
@@ -736,7 +743,7 @@ pub(crate) fn populate_extended_validation(
             if !crate::slug::is_valid(bare) {
                 return Some(bare.to_string());
             }
-            if !existing_slugs.contains(bare) {
+            if !ref_targets.contains(bare) {
                 return Some(bare.to_string());
             }
             None
