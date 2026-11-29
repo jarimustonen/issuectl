@@ -2,9 +2,10 @@
 created: 2026-11-29
 updated: 2026-11-29
 type: chore
-status: open
+status: done
 priority: normal
 lane: unlaned
+closed: 2026-11-29
 ---
 
 # Repository fails its own doctor; release and intake docs describe stale facts
@@ -39,3 +40,9 @@ pieces of its documentation describe things that are no longer true.
 - Templates no longer assume a `TODO.md`; dogfooded copies refreshed if the
   repository keeps them.
 - Green gate passes.
+
+## Comments
+
+### 2026-11-29T18:32:10Z · @agent
+
+Result: the two broken related refs were false positives (targets archived; doctor was not archive-aware) — fixed in doctor with regression tests (fbc1834). title key moved into the H1; .issuectl/AGENTS.md created with agents init. AGENTS.md and CONTRIBUTING.md now describe the exact =X.Y.Z core pin the cut rewrites. Templates already had no TODO.md assumption (removed in 64d4433), so no template change. Doctor from this tree exits 0; the installed 0.23.0 still flags the archived refs until the next release.
