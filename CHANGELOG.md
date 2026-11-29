@@ -13,9 +13,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 ### Fixed
+<!-- oss-changelog:unreleased-end -->
+
+## [0.23.1] - 2026-11-29
+
+### Fixed
 
 - `doctor` no longer reports an `epic`, `related`, or `blocked_by` reference to an archived issue as a broken cross-reference or orphan epic; archived issues count as reference targets, as they already did for `show` and `list`.
-<!-- oss-changelog:unreleased-end -->
 
 ## [0.23.0] - 2026-11-27
 
