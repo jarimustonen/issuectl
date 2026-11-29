@@ -33,7 +33,7 @@ BREAKING 0.13.0 JSON-envelope change.
 ## Cause
 
 `dist-workspace.toml` says so explicitly:
-
+<!-- canon:s24-allow: quoted history; the quoted comment is gone from dist-workspace.toml and this issue is fixed -->
     # Homebrew auto-publish is deliberately NOT enabled here — that needs a tap write
     # token and is owned by the separate `homebrew-adapter-first-formula` issue.
 

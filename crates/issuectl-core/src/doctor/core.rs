@@ -366,7 +366,7 @@ pub(crate) fn blockers_for(findings: &DoctorFindings, scope: BlockerScope) -> Ve
     // by aborting the whole apply pass. `rename_notes_to_comments`
     // already records skipped slugs via `outcome.notes_conflicts_at_apply`,
     // and `regenerate_agents_md` is already gated on these AGENTS.md
-    // flags in `DoctorActions::from_findings`. See issue: @doctor-fix-noop.
+    // flags in `DoctorActions::from_findings`. History: fixed in @doctor-fix-noop.
     if !layout_only {
         if !findings.notes_conflicts.is_empty() {
             blockers.push(format!(

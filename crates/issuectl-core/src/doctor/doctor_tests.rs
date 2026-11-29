@@ -2792,7 +2792,7 @@ mod tests {
         assert!(!outcome.blockers.is_empty());
         assert_eq!(outcome.stop_phase, StopPhase::Preflight);
         // `fix_applied: true` here reflects the unconditional schema
-        // bootstrap that fires before preflight refusal (issue:
+        // bootstrap that fires before preflight refusal (fixed in
         // @unreasonably-attractive-star). No other phase ran — the
         // BOTH-folders blocker still gates everything else.
         assert!(outcome.schema_bootstrapped);

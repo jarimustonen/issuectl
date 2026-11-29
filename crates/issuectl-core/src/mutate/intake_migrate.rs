@@ -241,7 +241,7 @@ pub(crate) fn plan_issue(issue: &Issue, schema: &Schema) -> Option<MigrateAction
     let provenance = provenance_of(issue);
 
     // ── Conflicts: refuse rather than guess; skip the whole issue ────────
-    // needs-triage + deferred disagree on the target status.
+    // The `needs-triage` and `deferred` labels disagree on the target status.
     if needs_triage && deferred_label {
         return Some(MigrateAction::conflict(
             &issue.slug,

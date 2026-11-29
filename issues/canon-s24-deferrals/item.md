@@ -2,9 +2,10 @@
 created: 2026-11-29
 updated: 2026-11-29
 type: chore
-status: open
+status: done
 priority: normal
 lane: unlaned
+closed: 2026-11-29
 ---
 
 # project-canon doctor fails §24: deferrals name closed or missing issues
@@ -12,13 +13,14 @@ lane: unlaned
 ## Problem
 
 `project-canon doctor` fails canon §24 ("a stated blocker is re-verified, never inherited") in this
-repository. Each finding is a deferral phrase that names an issue which is missing or no longer open:
+repository. Each finding is a deferral phrase that names an issue which is missing or no longer open
+(location → named slug):
 
-- deferral at CHANGELOG.md:1008 names unresolved local issue "unreasonably-attractive-star"
-- deferral at CHANGELOG.md:372 names local issue "warn-reserved-notes-section" with non-open status "done"
-- deferral at CHANGELOG.md:532 names local issue "standard-intake-flow" with non-open status "done"
-- deferral at CHANGELOG.md:538 names local issue "standard-intake-flow" with non-open status "done"
-- deferral at crates/issuectl-core/src/dag.rs:996 names unresolved local issue "a-front"
+- `CHANGELOG.md:1008` → `unreasonably-attractive-star` (missing)
+- `CHANGELOG.md:372` → `warn-reserved-notes-section` (status done)
+- `CHANGELOG.md:532` → `standard-intake-flow` (status done)
+- `CHANGELOG.md:538` → `standard-intake-flow` (status done)
+- `crates/issuectl-core/src/dag.rs:996` → `a-front` (missing)
 
 Some are probably stale (the owning issue was closed or renamed and the comment still defers to it), some
 are historical text (released CHANGELOG sections, test fixtures) and some may be ordinary prose that only
@@ -31,3 +33,22 @@ looks like an `<slug> issue` reference.
   `canon:s24-allow: <reason>` as the canon prescribes; prose that the detector misreads is rephrased only if
   that reads as well, otherwise reported as a detector false positive.
 - `project-canon doctor` passes §24 here.
+
+## Result
+
+None of the findings guarded unfinished work; each named a completed or archived issue, quoted
+history, or was prose the detector misread. No behaviour changed.
+
+- Released CHANGELOG entries citing their originating issue (`(issue: @slug)`) are provenance, not
+  deferrals: annotated inline with `canon:s24-allow`. Entry text unchanged.
+- Code comments citing the fix that already landed (`doctor/core.rs`, `doctor/doctor_tests.rs`)
+  now read as history ("fixed in @slug") instead of an `issue: @slug` owner reference.
+- `dag.rs` test comment, `mutate/intake_migrate.rs` and `cmd/read.rs` were detector misreads
+  (`issue` followed by a fixture slug, by a label name on the next comment line, or by the adjective
+  `hand-edited`); rephrased with the same meaning.
+- `issues/homebrew-tap-stale` quotes a removed `dist-workspace.toml` comment in a closed issue:
+  annotated as quoted history. This issue's own finding list was reformatted so it no longer quotes
+  the detector phrase.
+
+`project-canon doctor .` now passes §24. The remaining `canon.s22` warning is the core/cli split
+naming, deliberately rejected in ADR 0002.

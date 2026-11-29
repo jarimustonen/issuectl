@@ -993,7 +993,7 @@ mod tests {
 
     #[test]
     fn work_conserving_head_advances_past_blocked_front() {
-        // Front issue `a-front` (position 0) is blocked by a cross-lane
+        // The lane front `a-front` (position 0) is blocked by a cross-lane
         // dep; `b-next` behind it is unblocked. Head-of-line must advance
         // to `b-next` instead of stalling the whole lane.
         let issues = vec![

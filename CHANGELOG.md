@@ -369,7 +369,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reserved legacy heading `## Notes` (which `doctor` migrates to
   `## Comments`), so the collision surfaces immediately instead of only at
   commit time via the pre-commit `doctor` hook. The write is never blocked.
-  (issue: `@warn-reserved-notes-section`)
+  (issue: `@warn-reserved-notes-section`) <!-- canon:s24-allow: released-entry provenance link, not a deferral -->
 - **Codex-prompt variants of `/issue-new` and `/issue-intake`.** Both intake
   skills now install in both formats like `/issue`: a Claude skill under
   `.claude/skills/<name>/SKILL.md` and a Codex prompt under
@@ -529,13 +529,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   A complete default intake transition matrix plus a code-level type×status
   compatibility check (a bug completes as `fixed`, non-bug work as `done`).
   New `--json` error codes: `transition-illegal`, `duplicate-source-ref`,
-  `protected-field`. (issue: `@standard-intake-flow`)
+  `protected-field`. (issue: `@standard-intake-flow`) <!-- canon:s24-allow: released-entry provenance link, not a deferral -->
 - **`issuectl intake migrate`** — a dedicated, dry-run-first, idempotent,
   per-issue-atomic pass that migrates legacy `needs-triage` / `deferred` /
   `via:telegram` label-encoded state onto the new statuses/fields, refusing
   ambiguity rather than guessing and never regressing closed or in-flight
   items. `intake queue` surfaces recognised legacy items (`legacy: true`)
-  until migration completes. (issue: `@standard-intake-flow`)
+  until migration completes. (issue: `@standard-intake-flow`) <!-- canon:s24-allow: released-entry provenance link, not a deferral -->
 - **`/issue-new` and `/issue-intake` skills.** `/issue-new` files a report
   with one validated CLI call; `/issue-intake` works the queue (drives
   `/worktree-bug-analysis` as its read-only analysis engine) and **replaces
@@ -1005,7 +1005,7 @@ Highlights:
   rest of the apply pipeline. The read-only output already
   advertised auto-creation on first `--fix`; gating bootstrap on an
   empty blocker list broke that promise. The operation is
-  idempotent. (issue: `@unreasonably-attractive-star`)
+  idempotent. (issue: `@unreasonably-attractive-star`) <!-- canon:s24-allow: released-entry provenance link, not a deferral -->
 - **JSON envelope:** `--json --fix` runs that hit a preflight
   refusal can now report `apply_outcome.fix_applied: true` when only
   the schema bootstrap landed. The `(stop_phase: "preflight",

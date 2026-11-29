@@ -132,8 +132,8 @@ pub(crate) fn refs_json(slugs: &[String]) -> serde_json::Value {
 /// is stored in frontmatter; this reverse view is derived at read time —
 /// the same reverse-edge derivation the query layer materialises repo-wide
 /// in `query::build_blocked_by_graph`, computed here for a single subject.
-/// A self-blocking issue (hand-edited `blocked_by` naming itself) is
-/// excluded so it never appears in its own `blocks`. Slugs are unique per
+/// A self-blocking issue, one whose hand-edited `blocked_by` names itself,
+/// is excluded so it never appears in its own `blocks`. Slugs are unique per
 /// issue, so the result needs no dedup.
 pub(crate) fn blocks_of(issues: &[models::Issue], slug: &str) -> Vec<String> {
     let mut out: Vec<String> = issues
