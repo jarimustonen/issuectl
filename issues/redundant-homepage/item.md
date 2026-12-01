@@ -2,9 +2,10 @@
 created: 2026-12-01
 updated: 2026-12-01
 type: chore
-status: open
+status: done
 priority: normal
 lane: unlaned
+closed: 2026-12-01
 ---
 
 # Cargo warns redundant_homepage on every build

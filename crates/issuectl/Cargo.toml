@@ -6,7 +6,6 @@ rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
-homepage.workspace = true
 description = "AI-first CLI for managing markdown-based issues with YAML frontmatter"
 documentation = "https://github.com/jarimustonen/issuectl#readme"
 readme = "../../README.md"
