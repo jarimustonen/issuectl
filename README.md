@@ -877,7 +877,7 @@ Without `--root`, `issuectl` walks up from the cwd looking for
 
 ## Development
 
-Requires a Rust toolchain (2021 edition, MSRV `1.82`).
+Requires a Rust toolchain (2021 edition, MSRV `1.88`).
 
 ```sh
 cargo build
