@@ -12,7 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Refresh the locked `anyhow` and `regex` dependencies.
+
 ### Fixed
+
+- Use a more robust Markdown parser when checking links and attachments in issue bodies.
 <!-- oss-changelog:unreleased-end -->
 
 ## [0.23.2] - 2026-12-05
