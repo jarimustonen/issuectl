@@ -12,14 +12,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+### Fixed
+<!-- oss-changelog:unreleased-end -->
+
+## [0.23.2] - 2026-12-05
+
+### Changed
+
 - Binary-release CI is now generated and run with cargo-dist 0.34.0 while
   preserving the existing platform matrix, attestations, and Homebrew publish.
 - Building from source now requires Rust 1.88 or newer (was 1.82), the minimum
   of the updated `sha2` 0.11 dependency. The previous 1.82 floor was already
   unmet by the dependency tree. Prebuilt binaries are unaffected.
-
-### Fixed
-<!-- oss-changelog:unreleased-end -->
 
 ## [0.23.1] - 2026-11-29
 
